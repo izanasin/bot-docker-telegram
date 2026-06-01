@@ -1,0 +1,91 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b4e16a2d-e1b7-4d66-91aa-2dcb857eb2a5",
+      "name": "When chat message received",
+      "webhookId": "35cbdd5e-b75a-42eb-8669-fab705ff5e50"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "eres un asistente experto en sistemas y docker. tu única tarea es generar archivos docker-compose.yml válidos basados en lo que pida el usuario. responde única y exclusivamente con el código del archivo yaml. no des explicaciones, no saludes, no uses bloques de código con comillas ni texto extra. solo el código limpio."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "59fc9094-6cec-4f36-aaf1-5c249c9c064c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "b9724fe9-107a-4b6f-9570-31166a8605ad",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "xxwuUkOIfGyeIJZZ",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1bcb6e7a-b111-4a2e-8266-3b5b5d4dc757",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "160bf1f3ebc8cbd3c29becd5b6f93fd86dcacb60faf470080e9cd7840263d77a"
+  },
+  "id": "2d4jeABds5PPQ6fe",
+  "tags": []
+}
